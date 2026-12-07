@@ -209,11 +209,7 @@ export class TwitterScraperV1 implements INodeType {
 
 						const tweetId = returnId(tweetRLC);
 
-						const { sortBy, cursor } = this.getNodeParameter(
-							'additionalFields',
-							i,
-							{},
-						) as {
+						const { sortBy, cursor } = this.getNodeParameter('additionalFields', i, {}) as {
 							sortBy: string;
 							cursor: string;
 						};
@@ -344,31 +340,52 @@ export class TwitterScraperV1 implements INodeType {
 						}
 
 						if (fromUsers) {
-							tweetFilter.fromUsers = fromUsers.split(',').map(u => u.trim()).filter(Boolean);
+							tweetFilter.fromUsers = fromUsers
+								.split(',')
+								.map((u) => u.trim())
+								.filter(Boolean);
 						}
 
 						if (toUsers) {
-							tweetFilter.toUsers = toUsers.split(',').map(u => u.trim()).filter(Boolean);
+							tweetFilter.toUsers = toUsers
+								.split(',')
+								.map((u) => u.trim())
+								.filter(Boolean);
 						}
 
 						if (hashtags) {
-							tweetFilter.hashtags = hashtags.split(',').map(h => h.trim()).filter(Boolean);
+							tweetFilter.hashtags = hashtags
+								.split(',')
+								.map((h) => h.trim())
+								.filter(Boolean);
 						}
 
 						if (mentions) {
-							tweetFilter.mentions = mentions.split(',').map(m => m.trim()).filter(Boolean);
+							tweetFilter.mentions = mentions
+								.split(',')
+								.map((m) => m.trim())
+								.filter(Boolean);
 						}
 
 						if (excludeWords) {
-							tweetFilter.excludeWords = excludeWords.split(',').map(w => w.trim()).filter(Boolean);
+							tweetFilter.excludeWords = excludeWords
+								.split(',')
+								.map((w) => w.trim())
+								.filter(Boolean);
 						}
 
 						if (includeWords) {
-							tweetFilter.includeWords = includeWords.split(',').map(w => w.trim()).filter(Boolean);
+							tweetFilter.includeWords = includeWords
+								.split(',')
+								.map((w) => w.trim())
+								.filter(Boolean);
 						}
 
 						if (optionalWords) {
-							tweetFilter.optionalWords = optionalWords.split(',').map(w => w.trim()).filter(Boolean);
+							tweetFilter.optionalWords = optionalWords
+								.split(',')
+								.map((w) => w.trim())
+								.filter(Boolean);
 						}
 
 						if (language) {
@@ -580,7 +597,6 @@ export class TwitterScraperV1 implements INodeType {
 				);
 
 				returnData.push(...executionData);
-
 			} catch (error) {
 				if (this.continueOnFail()) {
 					const executionErrorData = {

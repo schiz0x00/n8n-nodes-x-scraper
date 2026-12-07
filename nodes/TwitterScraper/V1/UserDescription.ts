@@ -33,7 +33,7 @@ export const userOperations: INodeProperties[] = [
 			{
 				name: 'Following',
 				value: 'following',
-				description: "Get who a user follows",
+				description: 'Get who a user follows',
 				action: 'Get user following',
 			},
 			{

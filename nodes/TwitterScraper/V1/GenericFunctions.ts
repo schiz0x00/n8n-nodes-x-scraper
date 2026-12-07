@@ -9,8 +9,10 @@ export function returnId(tweetId: INodeParameterResourceLocator) {
 	else if (tweetId.mode === 'url') {
 		const value = tweetId.value as string;
 		const tweetIdMatch = value.includes('lists')
-			? value.match(/^https?:\/\/twitter\.com\/(?:#!\/)?(\w+)\/list(s)?\/(\d+)$/)
-			: value.match(/^https?:\/\/twitter\.com\/(?:#!\/)?(\w+)\/status(es)?\/(\d+)$/);
+			? value.match(/^https?:\/\/(?:www\.)?(?:twitter|x)\.com\/(?:#!\/)?(\w+)\/list(s)?\/(\d+)$/)
+			: value.match(
+					/^https?:\/\/(?:www\.)?(?:twitter|x)\.com\/(?:#!\/)?(\w+)\/status(es)?\/(\d+)$/,
+				);
 
 		return tweetIdMatch?.[3] as string;
 	}
